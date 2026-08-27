@@ -1,0 +1,305 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row g-4">
+    <!-- Left Column: Input Console Form -->
+    <div class="col-lg-6">
+        <div class="sentinel-card p-4 h-100">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+                <h3 class="fw-bold text-white brand-font mb-0">
+                    <i class="fas fa-microscope me-2 text-emerald-light" style="color: #34d399;"></i> Spam Email Scanner
+                </h3>
+                <span class="badge text-emerald-light bg-emerald-primary bg-opacity-10 border border-emerald-primary border-opacity-30 rounded-pill px-3 py-1" style="font-size: 0.72rem; color: #34d399;">CONSOLE WORKSPACE</span>
+            </div>
+            <p class="text-secondary small mb-4" style="line-height: 1.6;">Enter the details of the email you want to analyze. The system will combine the Subject and Body and run them through our Natural Language Processing pipeline.</p>
+            
+            <form id="scan-form" onsubmit="event.preventDefault(); return false;">
+                <!-- Sender Email Input -->
+                <div class="mb-3">
+                    <label for="email_sender" class="form-label mb-1.5" style="font-size: 0.85rem;">Sender Email ID</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="fas fa-user-shield"></i></span>
+                        <input type="text" class="form-control custom-input border-start-0" id="email_sender" placeholder="e.g. refund-desk@bankverify-code.com" style="border-radius: 0 12px 12px 0; font-size: 0.9rem;">
+                    </div>
+                </div>
+
+                <!-- Subject Input -->
+                <div class="mb-3">
+                    <label for="email_subject" class="form-label mb-1.5" style="font-size: 0.85rem;">Subject Line</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="fas fa-heading"></i></span>
+                        <input type="text" class="form-control custom-input border-start-0" id="email_subject" placeholder="e.g. URGENT: Complete your wallet update code" style="border-radius: 0 12px 12px 0; font-size: 0.9rem;">
+                    </div>
+                </div>
+
+                <!-- Body Input -->
+                <div class="mb-4">
+                    <label for="email_body" class="form-label mb-1.5" style="font-size: 0.85rem;">Body Content</label>
+                    <textarea class="form-control custom-textarea" id="email_body" rows="5" placeholder="e.g. Please click the link below to verify your password and claim your cashback award..." style="font-size: 0.9rem;" required></textarea>
+                </div>
+
+                <button type="submit" id="scan-btn" class="btn btn-sentinel w-100 py-3 rounded-3 fw-bold text-uppercase letter-spacing" style="font-size: 0.9rem; letter-spacing: 0.8px;">
+                    <i class="fas fa-bolt me-2"></i> Run NLP Analysis
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Right Column: Results & NLP Pipeline Telemetry -->
+    <div class="col-lg-6">
+        <!-- Initial Placeholder Card -->
+        <div id="placeholder-section" class="sentinel-card p-5 text-center h-100 d-flex flex-column align-items-center justify-content-center">
+            <div class="mb-3" style="width: 80px; height: 80px; border-radius: 50%; background: rgba(16, 185, 129, 0.08); border: 1px solid var(--border-accent); display: flex; align-items: center; justify-content: center; margin: 0 auto;">
+                <i class="fas fa-shield-halved fa-2x" style="color: #34d399;"></i>
+            </div>
+            <h4 class="fw-bold text-white brand-font mb-2">Awaiting Scanner Input</h4>
+            <p class="text-secondary small px-4 mb-0" style="max-width: 420px; line-height: 1.6;">Submit an email's sender, subject line, and body content on the left to activate the classifier and view the results report.</p>
+        </div>
+
+        <!-- Processing / Telemetry Loading Card -->
+        <div id="loading-section" class="sentinel-card p-4 h-100 d-none">
+            <h5 class="fw-bold mb-4 brand-font text-emerald-light" style="color: #34d399;"><i class="fas fa-sync-alt fa-spin me-2"></i> Running NLP Pipeline...</h5>
+            
+            <div class="nlp-steps-card">
+                <div class="nlp-step-item" id="step-cleaning">
+                    <div class="nlp-step-icon"><i class="fas fa-check"></i></div>
+                    <div class="nlp-step-text">Text Cleaning <span class="text-muted font-monospace small">(lowercasing, cleaning punctuation)</span></div>
+                </div>
+                <div class="nlp-step-item" id="step-tokenization">
+                    <div class="nlp-step-icon"><i class="fas fa-check"></i></div>
+                    <div class="nlp-step-text">Tokenization <span class="text-muted font-monospace small">(splitting into individual words)</span></div>
+                </div>
+                <div class="nlp-step-item" id="step-stopwords">
+                    <div class="nlp-step-icon"><i class="fas fa-check"></i></div>
+                    <div class="nlp-step-text">Stop-word Removal <span class="text-muted font-monospace small">(filtering out common words)</span></div>
+                </div>
+                <div class="nlp-step-item" id="step-tfidf">
+                    <div class="nlp-step-icon"><i class="fas fa-check"></i></div>
+                    <div class="nlp-step-text">TF-IDF Vectorization <span class="text-muted font-monospace small">(converting text to math vectors)</span></div>
+                </div>
+                <div class="nlp-step-item" id="step-prediction">
+                    <div class="nlp-step-icon"><i class="fas fa-check"></i></div>
+                    <div class="nlp-step-text">Naive Bayes Prediction Complete <span class="text-muted font-monospace small">(calculating final labels)</span></div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-4 pt-3 border-top border-secondary border-opacity-25">
+                <div class="spinner-border text-emerald-light mb-2" role="status" style="color: #34d399; width: 2.2rem; height: 2.2rem;">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+                <p class="text-secondary small mb-0">Classifying content using Naive Bayes...</p>
+            </div>
+        </div>
+
+        <!-- Result Details Card -->
+        <div id="result-section" class="sentinel-card p-4 h-100 d-none">
+            <div class="d-flex align-items-center justify-content-between mb-4">
+                <h4 class="fw-bold brand-font text-white mb-0"><i class="fas fa-chart-line me-2 text-emerald-light" style="color: #34d399;"></i> Analysis Report</h4>
+                <span class="status-beacon">
+                    <span class="beacon-dot"></span> EVALUATION COMPLETE
+                </span>
+            </div>
+            
+            <div class="row align-items-center g-3 mb-4">
+                <!-- Confidence Circular Gauge -->
+                <div class="col-sm-5 text-center">
+                    <div class="circular-progress-container">
+                        <svg class="circular-progress-svg" width="150" height="150">
+                            <defs>
+                                <linearGradient id="progressGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#10b981" />
+                                    <stop offset="100%" stop-color="#34d399" />
+                                </linearGradient>
+                            </defs>
+                            <circle class="progress-bg" cx="75" cy="75" r="65"></circle>
+                            <circle class="progress-bar-circle" id="res-confidence-circle" cx="75" cy="75" r="65"></circle>
+                        </svg>
+                        <div class="progress-text" id="res-confidence-text">85%</div>
+                    </div>
+                    <div class="text-secondary small mt-2 fw-semibold">Prediction Confidence</div>
+                </div>
+
+                <!-- Labels and Risk indicators -->
+                <div class="col-sm-7">
+                    <div class="mb-3">
+                        <div class="text-muted small fw-bold text-uppercase" style="letter-spacing: 0.8px;">Classification</div>
+                        <div class="mt-1">
+                            <span id="res-prediction-badge" class="badge-spam">Spam</span>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <div class="text-muted small fw-bold text-uppercase" style="letter-spacing: 0.8px;">Threat Risk Level</div>
+                        <div class="mt-1 fs-5 fw-bold brand-font" id="res-risk-level">High</div>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="my-3 text-secondary opacity-25">
+
+            <!-- Prediction Summary Sentence -->
+            <div class="mb-4">
+                <div class="text-muted small fw-bold text-uppercase mb-2" style="letter-spacing: 0.8px;">Prediction Summary</div>
+                <div class="p-3 result-box-summary rounded-3" id="res-summary" style="font-size: 0.92rem; line-height: 1.6;">
+                    The email contains multiple promotional keywords and suspicious phrases, therefore it is predicted as Spam.
+                </div>
+            </div>
+
+            <!-- Identified Spam Keywords pills -->
+            <div class="mb-2 d-none" id="res-keywords-wrapper">
+                <div class="text-muted small fw-bold text-uppercase mb-2" style="letter-spacing: 0.8px;">Detected Spam Keywords</div>
+                <div id="res-keywords" class="p-2 border border-dashed border-secondary border-opacity-25 rounded-3" style="background: rgba(10, 15, 29, 0.5);">
+                    <!-- Dynamic pills go here -->
+                </div>
+            </div>
+
+            <div class="mt-4 text-center">
+                <a href="{{ url_for('scan') }}" class="btn btn-secondary-glass btn-sm rounded-pill px-4">
+                    <i class="fas fa-rotate-left me-1"></i> Scan Another Email
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Fail-safe inline event binding
+    (function() {
+        const form = document.getElementById('scan-form');
+        if (!form) return;
+        
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const emailSenderEl = document.getElementById('email_sender');
+            const emailSubjectEl = document.getElementById('email_subject');
+            const emailBodyEl = document.getElementById('email_body');
+            
+            const emailSender = emailSenderEl ? emailSenderEl.value.trim() : '';
+            const emailSubject = emailSubjectEl ? emailSubjectEl.value.trim() : '';
+            const emailBody = emailBodyEl ? emailBodyEl.value.trim() : '';
+            
+            if (!emailBody) {
+                alert('Please enter the email body content to analyze!');
+                return;
+            }
+
+            // Show loading animation and hide result segments
+            document.getElementById('placeholder-section').classList.add('d-none');
+            document.getElementById('loading-section').classList.remove('d-none');
+            document.getElementById('result-section').classList.add('d-none');
+            
+            const scanBtn = document.getElementById('scan-btn');
+            if (scanBtn) scanBtn.disabled = true;
+
+            // Pipeline checklist animation
+            const steps = [
+                document.getElementById('step-cleaning'),
+                document.getElementById('step-tokenization'),
+                document.getElementById('step-stopwords'),
+                document.getElementById('step-tfidf'),
+                document.getElementById('step-prediction')
+            ];
+            
+            steps.forEach(el => {
+                if (el) el.classList.remove('active');
+            });
+
+            let stepIndex = 0;
+            const stepInterval = setInterval(() => {
+                if (stepIndex < steps.length) {
+                    if (steps[stepIndex]) steps[stepIndex].classList.add('active');
+                    stepIndex++;
+                } else {
+                    clearInterval(stepInterval);
+                }
+            }, 250);
+
+            const startTime = Date.now();
+
+            fetch('/scan', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    sender: emailSender,
+                    subject: emailSubject,
+                    body: emailBody
+                })
+            })
+            .then(res => {
+                if (!res.ok) throw new Error('Analysis failed on server.');
+                return res.json();
+            })
+            .then(data => {
+                const elapsed = Date.now() - startTime;
+                const delay = Math.max(0, 1400 - elapsed);
+
+                setTimeout(() => {
+                    document.getElementById('loading-section').classList.add('d-none');
+                    document.getElementById('result-section').classList.remove('d-none');
+                    if (scanBtn) scanBtn.disabled = false;
+
+                    // Update Badge
+                    const predBadge = document.getElementById('res-prediction-badge');
+                    if (predBadge) {
+                        predBadge.textContent = data.prediction;
+                        predBadge.className = data.prediction === 'Spam' ? 'badge-spam' : 'badge-safe';
+                    }
+
+                    // Confidence gauge
+                    const confVal = data.confidence;
+                    const confText = document.getElementById('res-confidence-text');
+                    if (confText) confText.textContent = confVal + '%';
+                    
+                    const circle = document.getElementById('res-confidence-circle');
+                    if (circle) {
+                        const perimeter = 408.4;
+                        const offset = perimeter - (confVal / 100) * perimeter;
+                        circle.style.strokeDashoffset = offset;
+                    }
+
+                    // Risk level
+                    const riskEl = document.getElementById('res-risk-level');
+                    if (riskEl) {
+                        riskEl.textContent = data.risk_level;
+                        riskEl.className = 'risk-' + data.risk_level.toLowerCase();
+                    }
+
+                    // Prediction Summary
+                    const summaryEl = document.getElementById('res-summary');
+                    if (summaryEl) summaryEl.textContent = data.summary;
+
+                    // Keywords
+                    const pillsContainer = document.getElementById('res-keywords');
+                    if (pillsContainer) {
+                        pillsContainer.innerHTML = '';
+                        if (data.keywords && data.keywords.length > 0) {
+                            data.keywords.forEach(item => {
+                                const span = document.createElement('span');
+                                span.className = 'keyword-pill';
+                                span.title = item.reason;
+                                span.innerHTML = `<i class="fas fa-triangle-exclamation me-1"></i> ${item.keyword}`;
+                                pillsContainer.appendChild(span);
+                            });
+                            const wrapper = document.getElementById('res-keywords-wrapper');
+                            if (wrapper) wrapper.classList.remove('d-none');
+                        } else {
+                            const wrapper = document.getElementById('res-keywords-wrapper');
+                            if (wrapper) wrapper.classList.add('d-none');
+                        }
+                    }
+                }, delay);
+            })
+            .catch(err => {
+                clearInterval(stepInterval);
+                console.error(err);
+                alert('Analysis failed. Check your server connection and try again.');
+                document.getElementById('loading-section').classList.add('d-none');
+                if (scanBtn) scanBtn.disabled = false;
+            });
+        });
+    })();
+</script>
+{% endblock %}

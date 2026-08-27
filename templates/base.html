@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SentinelMail AI - Neural Spam Detector</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Bootstrap 5 CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Sentinel Custom Style Sheet -->
+    <link class="stylesheet-ref" rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=2.0">
+</head>
+<body>
+
+    <!-- Glass Floating Navbar -->
+    <nav class="navbar navbar-expand-lg glass-nav sticky-top py-3">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center me-4" href="{{ url_for('home') }}">
+                <div class="brand-badge me-2">
+                    <i class="fas fa-shield-halved"></i>
+                </div>
+                <span class="brand-text">SentinelMail AI</span>
+                <span class="status-beacon ms-3 d-none d-md-inline-flex">
+                    <span class="beacon-dot"></span> SYSTEM ONLINE
+                </span>
+            </a>
+            
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="fas fa-bars text-emerald-light" style="font-size: 1.4rem; color: #10b981;"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.path == '/home' or request.path == '/' %}active{% endif %}" href="{{ url_for('home') }}">
+                            <i class="fas fa-chart-pie me-1"></i> Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.path == '/scan' %}active{% endif %}" href="{{ url_for('scan') }}">
+                            <i class="fas fa-microscope me-1"></i> Scan Email
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.path == '/history' %}active{% endif %}" href="{{ url_for('history') }}">
+                            <i class="fas fa-database me-1"></i> Scan History
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.path == '/about' %}active{% endif %}" href="{{ url_for('about') }}">
+                            <i class="fas fa-circle-info me-1"></i> About
+                        </a>
+                    </li>
+                    <li class="nav-item ms-lg-3 mt-3 mt-lg-0">
+                        <a class="btn btn-outline-danger btn-sm px-3 rounded-pill" href="{{ url_for('logout') }}" style="border-color: rgba(239, 68, 68, 0.4); font-size: 0.85rem;">
+                            <i class="fas fa-right-from-bracket me-1"></i> Logout
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Container -->
+    <div class="container py-4">
+        {% block content %}{% endblock %}
+    </div>
+
+    <!-- Footer -->
+    <footer class="container">
+        <div class="row">
+            <div class="col-12">
+                <p class="footer-text">
+                    &copy; 2026 SentinelMail AI – Neural NLP Email Screening Engine. Built for Intelligent Security.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 Bundle JS (with Popper) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS script -->
+    <script src="{{ url_for('static', filename='js/main.js') }}?v=2.0"></script>
+</body>
+</html>

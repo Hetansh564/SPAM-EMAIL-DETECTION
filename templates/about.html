@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row g-4">
+    <!-- Left Column: About & FAQs -->
+    <div class="col-lg-8">
+        <!-- Minimal App Description -->
+        <div class="sentinel-card p-4 mb-4">
+            <h3 class="fw-bold brand-font text-white mb-3">
+                <i class="fas fa-circle-info me-2 text-emerald-light" style="color: #34d399;"></i> About the System
+            </h3>
+            <p class="text-secondary mb-0" style="line-height: 1.6;">
+                <strong>SentinelMail AI</strong> is a minimal spam email detection tool. It analyzes the sender, subject, and content body of incoming messages to instantly determine their safety rating. Using standard natural language classification models, it computes confidence scores and highlights risk flags, helping you identify phishing scams, deceptive advertisements, and suspicious correspondence.
+            </p>
+        </div>
+
+        <!-- FAQs Accordion -->
+        <div class="sentinel-card p-4">
+            <h3 class="fw-bold brand-font text-white mb-4">
+                <i class="fas fa-circle-question me-2 text-emerald-light" style="color: #34d399;"></i> Frequently Asked Questions
+            </h3>
+            
+            <div class="accordion" id="faqAccordion">
+                <div class="accordion-item border-0 mb-3 rounded-3 overflow-hidden shadow-sm">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true">
+                            How does the classification work?
+                        </button>
+                    </h2>
+                    <div id="collapseOne" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body text-secondary">
+                            The system scans the subject and text body for deceptive phrases, high-pressure urgency triggers, and promotional statements. It maps these terms to historical profiles of known spam and safe emails to calculate a threat percentage.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item border-0 mb-3 rounded-3 overflow-hidden shadow-sm">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false">
+                            Where is the scanned email history stored?
+                        </button>
+                    </h2>
+                    <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body text-secondary">
+                            All email analyses are stored locally in an SQLite database under the <code>database/spam.db</code> path. The system runs completely offline on your computer; no texts or sender details are sent to external internet hosts, ensuring user privacy.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item border-0 mb-3 rounded-3 overflow-hidden shadow-sm">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false">
+                            Can I expand or update the classification guidelines?
+                        </button>
+                    </h2>
+                    <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body text-secondary">
+                            Yes. The model trains dynamically based on the <code>dataset/spam.csv</code> spreadsheet. You can add new rows representing new spam variations or safe emails to the spreadsheet, and the system will automatically retrain next time it boots.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right Column: Safety Tips -->
+    <div class="col-lg-4">
+        <div class="sentinel-card p-4 h-100">
+            <h5 class="fw-bold brand-font text-white mb-4">
+                <i class="fas fa-shield-virus me-2 text-emerald-light" style="color: #34d399;"></i> Safety Recommendations
+            </h5>
+            
+            <div class="alert alert-warning py-3 bg-opacity-10 bg-warning border-warning border-opacity-25 mb-3" style="border-radius: 14px; color: #fbbf24;">
+                <h6 class="fw-bold mb-1 text-light brand-font"><i class="fas fa-triangle-exclamation me-1.5"></i> Spot Phishing Fast</h6>
+                <p class="small mb-0 text-white-50" style="line-height: 1.5;">Phishing emails often urge immediate action ("Your card is blocked!") or feature spelling mismatches in URLs.</p>
+            </div>
+            
+            <div class="alert alert-success py-3 bg-opacity-10 bg-success border-success border-opacity-25 mb-3" style="border-radius: 14px; color: #34d399;">
+                <h6 class="fw-bold mb-1 text-light brand-font"><i class="fas fa-key me-1.5"></i> Enable 2FA Security</h6>
+                <p class="small mb-0 text-white-50" style="line-height: 1.5;">Always turn on Multi-Factor Authentication. It protects your accounts even if attackers manage to retrieve your password.</p>
+            </div>
+
+            <div class="alert alert-info py-3 bg-opacity-10 bg-info border-info border-opacity-25" style="border-radius: 14px; color: #38bdf8;">
+                <h6 class="fw-bold mb-1 text-light brand-font"><i class="fas fa-shield-halved me-1.5"></i> Keep Software Updated</h6>
+                <p class="small mb-0 text-white-50" style="line-height: 1.5;">Ensure your operating system and web browser have auto-updates turned on to block system exploits.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

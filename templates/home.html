@@ -1,0 +1,152 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row g-4">
+    <!-- Top Hero Banner Section -->
+    <div class="col-12">
+        <div class="dashboard-hero d-flex flex-column flex-md-row align-items-center justify-content-between">
+            <div class="mb-4 mb-md-0 me-md-4">
+                <div class="d-flex align-items-center gap-2 mb-2">
+                    <span class="badge text-emerald-light border border-emerald-primary border-opacity-30 bg-emerald-primary bg-opacity-10 fw-bold px-3 py-1.5 rounded-pill" style="color: #34d399; font-size: 0.75rem; letter-spacing: 0.5px;">
+                        <i class="fas fa-shield-halved me-1"></i> SYSTEM ACTIVE
+                    </span>
+                    <span class="badge text-info border border-info border-opacity-30 bg-info bg-opacity-10 fw-bold px-3 py-1.5 rounded-pill" style="font-size: 0.75rem;">
+                        NLP ENGINE 2.0
+                    </span>
+                </div>
+                <h1 class="display-6 fw-extrabold text-white mb-2">Welcome Back!</h1>
+                <p class="lead mb-0 text-secondary" style="font-size: 1.05rem;">Protect your inbox with AI-powered spam detection and NLP email screening.</p>
+            </div>
+            <!-- Email Security Vector SVG Illustration -->
+            <div class="hero-illustration">
+                <svg width="200" height="150" viewBox="0 0 200 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="15" y="25" width="170" height="110" rx="16" fill="#0E1525" stroke="rgba(16, 185, 129, 0.4)" stroke-width="2" />
+                    <!-- Neural Nodes -->
+                    <circle cx="50" cy="55" r="4" fill="#10B981" />
+                    <circle cx="150" cy="55" r="4" fill="#34D399" />
+                    <line x1="50" y1="55" x2="100" y2="35" stroke="rgba(16, 185, 129, 0.3)" stroke-width="1.5" />
+                    <line x1="150" y1="55" x2="100" y2="35" stroke="rgba(16, 185, 129, 0.3)" stroke-width="1.5" />
+                    <!-- Main Shield -->
+                    <circle cx="100" cy="80" r="38" fill="rgba(124, 58, 237, 0.25)" stroke="#10B981" stroke-width="2.5" />
+                    <path d="M100 58V98M84 70C84 84 100 98 100 98C100 98 116 84 116 70V63L100 58L84 63V70Z" fill="#10B981" fill-opacity="0.2" stroke="#34D399" stroke-width="2" stroke-linejoin="round" />
+                    <!-- Pulse rings -->
+                    <circle cx="100" cy="80" r="46" stroke="rgba(16, 185, 129, 0.2)" stroke-width="1" stroke-dasharray="4 4" />
+                </svg>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3 Statistic Cards -->
+    <div class="col-md-4">
+        <div class="sentinel-card stat-card h-100">
+            <div class="stat-icon scanned">
+                <i class="fas fa-envelope-open-text"></i>
+            </div>
+            <div>
+                <div class="stat-label">Total Scanned</div>
+                <div class="stat-value">{{ total_scans }}</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="sentinel-card stat-card spam-stat h-100">
+            <div class="stat-icon spam">
+                <i class="fas fa-triangle-exclamation"></i>
+            </div>
+            <div>
+                <div class="stat-label">Spam Detected</div>
+                <div class="stat-value text-danger">{{ spam_count }}</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="sentinel-card stat-card safe-stat h-100">
+            <div class="stat-icon safe">
+                <i class="fas fa-circle-check"></i>
+            </div>
+            <div>
+                <div class="stat-label">Safe Emails</div>
+                <div class="stat-value text-success" style="color: #34d399 !important;">{{ safe_count }}</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3 Large Navigation Action Cards -->
+    <div class="col-md-4">
+        <div class="sentinel-card sentinel-card-hover action-card h-100">
+            <div class="action-icon">
+                <i class="fas fa-microscope"></i>
+            </div>
+            <h4 class="fw-bold mb-2">Scan Email</h4>
+            <p class="text-secondary px-2 small mb-4">Analyze emails to detect phishing warnings, spam keyword alerts, or threat indicators.</p>
+            <a href="{{ url_for('scan') }}" class="btn btn-sentinel mt-auto w-100">Open Scanner</a>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="sentinel-card sentinel-card-hover action-card h-100">
+            <div class="action-icon">
+                <i class="fas fa-database"></i>
+            </div>
+            <h4 class="fw-bold mb-2">Scan History</h4>
+            <p class="text-secondary px-2 small mb-4">View previously classified emails, inspect model accuracy details, or delete records.</p>
+            <a href="{{ url_for('history') }}" class="btn btn-sentinel mt-auto w-100">View History</a>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="sentinel-card sentinel-card-hover action-card h-100">
+            <div class="action-icon">
+                <i class="fas fa-circle-info"></i>
+            </div>
+            <h4 class="fw-bold mb-2">About</h4>
+            <p class="text-secondary px-2 small mb-4">Learn about the security procedures, tips to avoid spam, and find answers in the FAQ database.</p>
+            <a href="{{ url_for('about') }}" class="btn btn-sentinel mt-auto w-100">Read More</a>
+        </div>
+    </div>
+
+    <!-- Quick Email Safety Tips Matrix -->
+    <div class="col-12 mt-2">
+        <div class="sentinel-card p-4">
+            <div class="d-flex align-items-center justify-content-between mb-4">
+                <h5 class="fw-bold mb-0 text-emerald-light brand-font" style="color: #34d399;">
+                    <i class="fas fa-shield-virus me-2"></i> Quick Safety Tips
+                </h5>
+                <span class="text-muted small">Updated Security Matrix</span>
+            </div>
+            <div class="row g-3">
+                <div class="col-md-3">
+                    <div class="p-3 rounded-4 h-100" style="background: rgba(10, 15, 29, 0.7); border: 1px solid var(--border-accent);">
+                        <div class="fs-4 mb-2" style="color: #34d399;"><i class="fas fa-link"></i></div>
+                        <h6 class="fw-bold text-light mb-1.5 brand-font">Verify Links</h6>
+                        <p class="text-secondary small mb-0" style="font-size: 0.82rem; line-height: 1.5;">Hover over URLs to inspect the true destination host before clicking.</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="p-3 rounded-4 h-100" style="background: rgba(10, 15, 29, 0.7); border: 1px solid var(--border-accent);">
+                        <div class="fs-4 mb-2" style="color: #34d399;"><i class="fas fa-user-check"></i></div>
+                        <h6 class="fw-bold text-light mb-1.5 brand-font">Sender Address</h6>
+                        <p class="text-secondary small mb-0" style="font-size: 0.82rem; line-height: 1.5;">Inspect the raw sender address for character spoofing or odd subdomains.</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="p-3 rounded-4 h-100" style="background: rgba(10, 15, 29, 0.7); border: 1px solid var(--border-accent);">
+                        <div class="fs-4 mb-2" style="color: #34d399;"><i class="fas fa-file-arrow-down"></i></div>
+                        <h6 class="fw-bold text-light mb-1.5 brand-font">Unknown Attachments</h6>
+                        <p class="text-secondary small mb-0" style="font-size: 0.82rem; line-height: 1.5;">Avoid downloads for invoices, macros, or execution archives.</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="p-3 rounded-4 h-100" style="background: rgba(10, 15, 29, 0.7); border: 1px solid var(--border-accent);">
+                        <div class="fs-4 mb-2" style="color: #34d399;"><i class="fas fa-key"></i></div>
+                        <h6 class="fw-bold text-light mb-1.5 brand-font">Ignore Password Asks</h6>
+                        <p class="text-secondary small mb-0" style="font-size: 0.82rem; line-height: 1.5;">Legitimate websites never solicit authorization details via email.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

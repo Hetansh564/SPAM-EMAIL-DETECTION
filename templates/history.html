@@ -1,0 +1,114 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row g-4">
+    <div class="col-12">
+        <div class="sentinel-card p-4">
+            <!-- Header Controls -->
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+                <div>
+                    <h3 class="fw-bold brand-font text-white mb-1">
+                        <i class="fas fa-database me-2 text-emerald-light" style="color: #34d399;"></i> Scan History
+                    </h3>
+                    <p class="text-secondary small mb-0">Manage and inspect historical spam checks saved in the SQLite database.</p>
+                </div>
+                
+                <!-- Clear All Button -->
+                {% if scans %}
+                <form action="{{ url_for('history') }}" method="POST" id="clear-all-form" class="m-0">
+                    <input type="hidden" name="action" value="clear_all">
+                    <button type="submit" class="btn btn-outline-danger px-4 rounded-pill btn-sm fw-semibold" style="border-color: rgba(239, 68, 68, 0.4);">
+                        <i class="fas fa-trash-can me-1"></i> Clear All History
+                    </button>
+                </form>
+                {% endif %}
+            </div>
+
+            <!-- Search bar -->
+            <form action="{{ url_for('history') }}" method="GET" class="mb-4">
+                <div class="input-group shadow-sm" style="border-radius: 12px; overflow: hidden; border: 1px solid var(--border-accent);">
+                    <span class="input-group-text bg-dark border-end-0"><i class="fas fa-search text-emerald-light" style="color: #34d399;"></i></span>
+                    <input type="text" name="search" class="form-control border-start-0 py-2.5 custom-input" placeholder="Search by Sender, Subject, Body or classification label..." value="{{ search_query }}">
+                    {% if search_query %}
+                    <a href="{{ url_for('history') }}" class="btn btn-secondary bg-dark border-start-0 border text-muted d-flex align-items-center"><i class="fas fa-xmark"></i></a>
+                    {% endif %}
+                    <button type="submit" class="btn btn-sentinel px-4">Search</button>
+                </div>
+            </form>
+
+            <!-- Table or Empty state -->
+            <div class="table-responsive">
+                {% if scans %}
+                <table class="table custom-table align-middle">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Sender</th>
+                            <th>Subject</th>
+                            <th>Body Preview</th>
+                            <th>Status</th>
+                            <th>Confidence</th>
+                            <th>Date</th>
+                            <th>Time</th>
+                            <th class="text-center">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for scan in scans %}
+                        <tr>
+                            <td class="text-emerald-light fw-bold brand-font" style="color: #34d399;">#{{ scan.id }}</td>
+                            <td class="text-light small text-truncate" style="max-width: 140px;" title="{{ scan.sender }}">
+                                {{ scan.sender }}
+                            </td>
+                            <td class="text-light small text-truncate" style="max-width: 140px;" title="{{ scan.subject }}">
+                                {{ scan.subject }}
+                            </td>
+                            <td class="text-secondary small text-truncate" style="max-width: 200px;" title="{{ scan.body_preview }}">
+                                {{ scan.body_preview }}
+                            </td>
+                            <td>
+                                {% if scan.prediction == 'Spam' %}
+                                <span class="badge-spam text-nowrap"><i class="fas fa-triangle-exclamation me-1"></i> Spam</span>
+                                {% else %}
+                                <span class="badge-safe text-nowrap"><i class="fas fa-check me-1"></i> Safe</span>
+                                {% endif %}
+                            </td>
+                            <td class="fw-bold text-light brand-font">{{ scan.confidence }}%</td>
+                            <td class="text-secondary small">{{ scan.date }}</td>
+                            <td class="text-secondary small">{{ scan.time }}</td>
+                            <td class="text-center">
+                                <form action="{{ url_for('history') }}" method="POST" class="delete-form d-inline m-0">
+                                    <input type="hidden" name="action" value="delete">
+                                    <input type="hidden" name="id" value="{{ scan.id }}">
+                                    <button type="submit" class="btn btn-outline-danger btn-sm delete-btn" style="border-radius: 8px; width: 34px; height: 34px; padding: 0; border-color: rgba(239, 68, 68, 0.4);">
+                                        <i class="far fa-trash-can"></i>
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                {% else %}
+                <div class="text-center py-5">
+                    <div class="mb-3" style="width: 70px; height: 70px; border-radius: 50%; background: rgba(16, 185, 129, 0.08); border: 1px solid var(--border-accent); display: flex; align-items: center; justify-content: center; margin: 0 auto;">
+                        <i class="fas fa-folder-open fa-2x" style="color: #34d399; opacity: 0.6;"></i>
+                    </div>
+                    <h5 class="fw-bold text-light brand-font">No Records Found</h5>
+                    <p class="text-secondary small" style="max-width: 440px; margin: 0 auto;">
+                        {% if search_query %}
+                        No history entries match your search query: "<strong>{{ search_query }}</strong>".
+                        {% else %}
+                        Your database scan history is currently empty. Run scans in the scanner view to save them.
+                        {% endif %}
+                    </p>
+                    {% if search_query %}
+                    <a href="{{ url_for('history') }}" class="btn btn-secondary-glass btn-sm rounded-pill px-4 mt-3">Reset Search</a>
+                    {% endif %}
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
